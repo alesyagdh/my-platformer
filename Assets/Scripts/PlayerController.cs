@@ -24,6 +24,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField, Range(0f, 0.4f)] private float coyoteTime = 0.12f;
     [SerializeField, Range(0f, 0.4f)] private float jumpBufferTime = 0.15f;
 
+    [Header("Взаємодія")]
+    [SerializeField] private Transform interactPoint;
+    [SerializeField, Range(0.2f, 1.5f)] private float interactRadius = 0.6f;
+    [SerializeField] private LayerMask interactableLayer;
+
     [Header("Вигляд")]
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -81,6 +86,17 @@ public class PlayerController : MonoBehaviour
         // Фіксуємо масштаб ДО імпульсу: інакше злетимо з чужою гравітацією
         body.gravityScale = baseGravity;
         body.linearVelocity = new Vector2(body.linearVelocity.x, JumpVelocity);
+    }
+
+    private void TryInteract()
+    {
+        if (interactPoint == null) return;
+
+        Collider2D hit = Physics2D.OverlapCircle(
+            interactPoint.position, interactRadius, interactableLayer);
+
+        if (hit != null && hit.TryGetComponent(out IInteractable target))
+            target.Interact();
     }
 
     private void CheckLanding()
@@ -156,6 +172,10 @@ public class PlayerController : MonoBehaviour
 
         // Введення читають у Update: FixedUpdate може пропустити короткий натиск
         moveInput = controls.Player.Move.ReadValue<Vector2>().x;
+
+        if (controls.Player.Interact.WasPressedThisFrame())
+            TryInteract();
+
         UpdateVisuals();
         CheckLanding();
         UpdateFootsteps();
