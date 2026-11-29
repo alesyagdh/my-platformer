@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -29,7 +30,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Зворотний звʼязок")]
     [SerializeField, Range(1f, 20f)] private float hardLandingSpeed = 9f;
-    [SerializeField] private CameraShake cameraShake;
+    [SerializeField] private CinemachineImpulseSource impulseSource;
 
     [Header("Звук")]
     [SerializeField] private AudioSource source;
@@ -56,9 +57,6 @@ public class PlayerController : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         controls = new PlayerControls();
-
-        // Префаб не може зберігати посилання на обʼєкт сцени — шукаємо самі
-        if (cameraShake == null) cameraShake = FindAnyObjectByType<CameraShake>();
     }
 
     // Без Enable введення не приходить — і помилки при цьому не буде
@@ -103,8 +101,8 @@ public class PlayerController : MonoBehaviour
         // ТІЛЬКИ жорстке приземлення. Легкий зскок зі сходинки ефекту не дає
         if (speed < hardLandingSpeed) return;
 
-        if (cameraShake != null)
-            cameraShake.Shake(0.12f, 0.12f);   // ← весь варіант А
+        if (impulseSource != null)
+            impulseSource.GenerateImpulseWithForce(0.3f);
     }
 
     private void PlayFootstep()
