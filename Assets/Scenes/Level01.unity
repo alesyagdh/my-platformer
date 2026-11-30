@@ -6298,6 +6298,7 @@ GameObject:
   - component: {fileID: 1624127467}
   - component: {fileID: 1624127468}
   - component: {fileID: 1624127469}
+  - component: {fileID: 1624127470}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -6681,6 +6682,22 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &1624127470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624127460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6f2728cdb3544e67af0e9b71c91be5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 30
+  invulnerableTime: 0.6
+  knockbackForce: 8
+  respawn: {fileID: 1624127468}
 --- !u!1001 &1694675949
 PrefabInstance:
   m_ObjectHideFlags: 0
