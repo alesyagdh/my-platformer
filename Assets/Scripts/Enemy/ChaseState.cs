@@ -41,7 +41,8 @@ public class ChaseState : IState
         // У стіну теж не впираємось: там ми однаково не пройдемо,
         // але розвертатися НЕ можна — ціль саме в тому боці
         bool canAdvance = ctx.DistanceToTarget > ctx.Stats.stopDistance
-                          && !ctx.AtWall();
+                          && !ctx.AtWall()
+                          && !ctx.AtEdge();
 
         if (canAdvance) ctx.Move(ctx.Stats.chaseSpeed);
         else            ctx.Stop();
