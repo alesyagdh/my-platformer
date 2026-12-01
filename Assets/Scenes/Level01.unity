@@ -6769,6 +6769,8 @@ MonoBehaviour:
   invulnerableTime: 0.6
   knockbackForce: 8
   respawn: {fileID: 1624127468}
+  healthChanged: {fileID: 11400000, guid: c4c0a6697b71a4a5ab446939ff865cb2, type: 2}
+  maxHealthChanged: {fileID: 11400000, guid: 92e20c2d7365a45ce8032501d4644e6f, type: 2}
 --- !u!114 &1624127471
 MonoBehaviour:
   m_ObjectHideFlags: 0
