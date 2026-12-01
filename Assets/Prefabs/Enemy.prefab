@@ -185,6 +185,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   audioSource: {fileID: 1442101606047341855}
+  projectilePrefab: {fileID: 903210392958415822, guid: c9eaeec418eb046e8a8e695c580682d8, type: 3}
 --- !u!70 &3359403157533039687
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -446,7 +447,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -495814297
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8416797952724722639, guid: 9c133866bb3d142269b4a8b6420b3eb4, type: 3}
