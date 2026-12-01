@@ -7,5 +7,6 @@ public class Checkpoint : MonoBehaviour
         // Перевіряємо наявність компонента, а не тег
         if (other.TryGetComponent<PlayerRespawn>(out var respawn))
             respawn.SetCheckpoint(transform.position);
+            SaveSystem.Save(GameProgress.ToData());
     }
 }
