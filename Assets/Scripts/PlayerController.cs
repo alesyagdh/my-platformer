@@ -151,6 +151,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (PauseController.IsPaused) return;
         isGrounded = CheckGround();
 
         // Поповнюємо coyote лише коли стоїмо, а не летимо вгору — див. крок 6
