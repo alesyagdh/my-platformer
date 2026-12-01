@@ -7,17 +7,17 @@ public static class GameProgress
 
     public static void AddCoins(int amount) => Coins += amount;
 
-    //public static void Apply(SaveData data)
-    //{
-    //    Coins = data.coins;
-    //    LevelIndex = data.levelIndex;
-    //}
+    public static void Apply(SaveData data)
+    {
+        Coins = data.coins;
+        LevelIndex = data.levelIndex;
+    }
 
-    //public static SaveData ToData() => new SaveData
-    //{
-    //    coins = Coins,
-    //    levelIndex = LevelIndex,
-    //};
+    public static SaveData ToData() => new SaveData
+    {
+        coins = Coins,
+        levelIndex = LevelIndex,
+    };
 
     public static void Reset()
     {
