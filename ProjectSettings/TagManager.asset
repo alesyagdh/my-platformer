@@ -47,11 +47,11 @@ TagManager:
   - name: Environment
     uniqueID: 608220365
     locked: 0
-  - name: Player
-    uniqueID: 2130851947
-    locked: 0
   - name: Enemies
     uniqueID: 3799152999
+    locked: 0
+  - name: Player
+    uniqueID: 2130851947
     locked: 0
   - name: Foreground
     uniqueID: 3837890893

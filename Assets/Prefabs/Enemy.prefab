@@ -201,7 +201,7 @@ CapsuleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -219,8 +219,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.020297527, y: -0.34050697}
-  m_Size: {x: 1.039321, y: 1.3098682}
+  m_Offset: {x: 0.010384083, y: -0.34050697}
+  m_Size: {x: 0.9779577, y: 1.3098682}
   m_Direction: 0
 --- !u!82 &1442101606047341855
 AudioSource:
